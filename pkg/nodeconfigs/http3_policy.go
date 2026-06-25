@@ -2,6 +2,8 @@
 
 package nodeconfigs
 
+import "errors"
+
 const DefaultHTTP3Port = 443
 
 type HTTP3Policy struct {
@@ -20,6 +22,9 @@ func NewHTTP3Policy() *HTTP3Policy {
 func (this *HTTP3Policy) Init() error {
 	if this.Port <= 0 {
 		this.Port = DefaultHTTP3Port
+	}
+	if this.Port > 65535 {
+		return errors.New("invalid port")
 	}
 	return nil
 }

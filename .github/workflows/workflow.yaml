@@ -1,0 +1,36 @@
+name: community-http3
+
+on:
+  push:
+    branches:
+      - feature/community-http3
+      - codex/**
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Test and build
+    runs-on: ubuntu-24.04
+
+    steps:
+      - name: Check out EdgeCommon
+        uses: actions/checkout@v4
+
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: "1.22.x"
+          cache: true
+
+      - name: Download modules
+        run: go mod download
+
+      - name: Run HTTP/3 policy tests
+        run: go test -tags=community ./pkg/nodeconfigs -run 'TestHTTP3Policy' -count=1
+
+      - name: Build packages
+        run: go build -tags=community ./...
