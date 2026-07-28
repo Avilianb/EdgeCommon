@@ -549,6 +549,7 @@ message UpdateNodeDNSRequest {
 	int64 nodeIPAddressId = 5;
 	int64 dnsDomainId = 3;
 	repeated string routes = 4;
+	int64 nodeClusterId = 6; // DNS线路所属集群
 }
 
 // 计算某个区域下的节点数量

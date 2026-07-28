@@ -23274,7 +23274,7 @@
     },
     {
       "name": "UpdateNodeDNSRequest",
-      "code": "message UpdateNodeDNSRequest {\n\tint64 nodeId = 1;\n\tstring ipAddr = 2;\n\tint64 nodeIPAddressId = 5;\n\tint64 dnsDomainId = 3;\n\trepeated string routes = 4;\n}",
+      "code": "message UpdateNodeDNSRequest {\n\tint64 nodeId = 1;\n\tstring ipAddr = 2;\n\tint64 nodeIPAddressId = 5;\n\tint64 dnsDomainId = 3;\n\trepeated string routes = 4;\n\tint64 nodeClusterId = 6;\n}",
       "doc": "修改节点的DNS信息"
     },
     {
